@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulaire Magique</title>
+</head>
+<body>
+  <h1>Contactez-nous</h1>
+
+  <form id="contact-form">
+    <label for="prenom">Nadjla Sefadine :</label>
+    <input type="text" id="prenom" name="Sefadine" required>
+    <button type="submit">Envoyer</button>
+  </form>
+
+  <p id="message"></p>
+
+  <script>
+    // Cibler les éléments
+    const form = document.getElementById('contact-form');
+    const prenomInput = document.getElementById('prenom');
+    const message = document.getElementById('message');
+
+    // Écoute de l'événement de soumission
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Empêche le rechargement de la page
+
+      const prenom = prenomInput.value; // Récupère la valeur
+
+      // Vérifie si le prénom est non vide
+      if (prenom.trim() !== '') {
+        message.innerText = `Merci pour votre message, ${prenom} ! 😊`;
+      } else {
+        message.innerText = `Merci de renseigner votre prénom.`;
+      }
+    });
+  </script>
+</body>
+</html>
